@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "youtube"
-  version: "0.28.9"
+  version: "0.28.10"
   docs: "https://cmo.so/skills/cmo-youtube"
 ---
 # YouTube queue

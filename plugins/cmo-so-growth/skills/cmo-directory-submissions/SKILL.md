@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "directories"
-  version: "0.28.9"
+  version: "0.28.10"
   docs: "https://cmo.so/skills/cmo-directory-submissions"
 ---
 # Directory submissions
