@@ -7,12 +7,12 @@ metadata:
   tier: "connected"
   funnel_stage: "all"
   channels: "cmo.so"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-client-report"
 ---
 # Client & executive report
 
-Produce the report a client or board actually reads: a short, plain-English verdict on top, the evidence underneath, what was done this period and what happens next. Maggie pulls CMO.so's own numbers (content published, Search Console, AI visibility, LinkedIn posts, actions taken), adds any data the user supplies, and delivers it as Markdown, a self-contained HTML page or a PDF.
+Produce the report a client or board actually reads: a short, plain-English verdict on top, the evidence underneath, what was done this period and what happens next. Maggie pulls CMO.so's own numbers (content published, Search Console, Google Analytics visitors and AI assistant visits, AI visibility, LinkedIn posts, actions taken), adds any data the user supplies, and delivers it as Markdown, a self-contained HTML page or a PDF.
 
 ## When to use
 - Monthly or quarterly client reporting; board or leadership updates; "what has Maggie done for us?".
@@ -26,6 +26,7 @@ Produce the report a client or board actually reads: a short, plain-English verd
   - `report_overview_get` with `range: "30d"` or `"90d"` (`"7d"` also exists, but that is weekly-report territory): posts published and by topic against the previous period, Search Console totals, AI visibility, LinkedIn posts sent.
   - `results_summary` with `days: "30"`: posts published, ideas waiting, AI visibility average.
   - `gsc_performance_get` with the matching `period` (`"30d"` or `"90d"`; `"12m"` for a yearly view): clicks, impressions, CTR, position, change against the period before, best day, top pages (up to 8) and `synced_at`. If it returns `connected: false`, say Search Console is not connected; do not report zeros.
+  - `ga4_performance_get` with the same `period`: sessions, users, engagement rate, key events and their change, channels, top landing pages and `ai` (visits from AI assistants and their share). `ga4_ai_traffic_get` adds which assistant sent people to which page. If it returns `connected: false` or `needs_property`, leave the visitors section out and say Google Analytics isn't connected yet; do not report zeros.
   - `ai_visibility_get` (no arguments): average score, top position, `checked_at`, each watched prompt with score, position and cited pages, and the trend (first and last day with checks). Prompt text is under `untrusted`. `available: false` means monitoring has not started.
   - `content_performance_list` sorted by `clicks` (limit 10) for the best-performing articles, and once with `band: "no_traffic"` for articles that have not found readers yet; the `counts` give how many tracked articles sit in each band.
   - `maggie_actions_list` (`limit` up to 50; default 20): what Maggie changed on this site for the current user, newest first, each with its tool, summary, `ok` and date. It covers only changes made through Maggie by this user, not other team members' work or autopilot publishing, so posts published come from `report_overview_get`.
@@ -36,7 +37,8 @@ Produce the report a client or board actually reads: a short, plain-English verd
 2. **Build each section from tool output only.**
    - Content: posts published and topics, against the previous period; ideas waiting; how the article library is doing (number of tracked articles per band, top articles by clicks with their URL). Explain the bands in plain words once (strong = steady search traffic, emerging = starting to appear, no traffic = published but not yet found).
    - Search: clicks, impressions, CTR, average position, change, best day, top pages. Explain each term once in plain words (an impression is a time the site appeared in Google results).
-   - AI visibility: score and trend, prompts where the site is mentioned or cited, pages AI answers cite. If no check has run yet, say monitoring has not started rather than reporting zero.
+   - Visitors: sessions, people, engagement rate and key events with the change, the main channels, top landing pages (Google Analytics). Explain each term once (a session is one visit; a key event is an action the site counts as a conversion).
+   - AI visibility: score and trend, prompts where the site is mentioned or cited, pages AI answers cite. If no check has run yet, say monitoring has not started rather than reporting zero. Next to it, visits from AI assistants (Google Analytics): people who clicked through from an AI answer. Keep the two apart: one is being named in answers, the other is visits.
    - Social: LinkedIn posts sent in the period.
    - Work done: posts and LinkedIn posts from `report_overview_get`, plus grouped actions from `maggie_actions_list` inside the period (for example "refreshed 3 articles, added 2 testimonials"). Leave out failed actions (`ok: false`) or list them as attempts, never as done.
    - Supplied channels: ads, leads, revenue, with their source named.

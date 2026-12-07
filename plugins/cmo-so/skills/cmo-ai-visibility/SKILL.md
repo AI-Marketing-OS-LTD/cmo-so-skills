@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "ai-search"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-ai-visibility"
 ---
 # AI visibility monitor
@@ -24,6 +24,7 @@ More buyers now ask AI assistants instead of scrolling search results. CMO.so wa
 - Know the `workspace`.
 - `ai_visibility_get`: average score, each watched prompt with score, position and cited pages, the 30-day trend. If no check has completed yet, say so: a missing check is not a score of zero.
 - `ai_visibility_prompts_list`: monitoring on or off, the keywords tracked (`untrusted`), how many checks have run, and how many instant checks are left today (10 a day per website).
+- Optionally `ga4_ai_traffic_get` when Google Analytics is connected: visits that came from AI assistants' answers (ChatGPT, Perplexity, Gemini, Copilot, Claude …) by assistant and landing page, against the period before.
 
 ## Workflow
 
@@ -33,6 +34,8 @@ Report, for the watched prompts:
 - Which prompts score best and worst, with position.
 - Which of the site's pages AI answers cite, and how often.
 - The trend between the first and last day with checks, if there is one.
+
+Where Google Analytics is connected, add what being named earned: visits from AI assistants, the share of all visits, and the pages they landed on. Compare those pages with the pages AI answers cite. A cited page that gets visits is working; a cited page with none is named but not clicked (its answer may already satisfy the question). Many AI apps strip the referrer, so these visits are a floor. Never fold them into the visibility score.
 
 Sample-size rule: with fewer than about ten watched prompts, treat results as directions to check, not conclusions. One prompt changing can swing the average.
 

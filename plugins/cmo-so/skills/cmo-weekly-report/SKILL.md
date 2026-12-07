@@ -1,18 +1,18 @@
 ---
 name: cmo-weekly-report
-description: "Weekly report from CMO.so data: posts, Search Console, AI visibility, best and worst content, and two or three next steps. Use when the user says things like \"how did my site do this week?\"; \"weekly report\"; \"marketing results\"; \"give me the Monday briefing\"; \"is the blog working?\"; \"what changed since last week?\". Needs the CMO.so MCP server."
+description: "Weekly report from CMO.so data: posts, Search Console, Google Analytics (visitors and AI assistant visits), AI visibility, best and worst content, and two or three next steps. Use when the user says things like \"how did my site do this week?\"; \"weekly report\"; \"marketing results\"; \"give me the Monday briefing\"; \"is the blog working?\"; \"what changed since last week?\". Needs the CMO.so MCP server."
 license: MIT
 metadata:
   category: "core"
   tier: "core"
   funnel_stage: "all"
   channels: "cmo.so,google-search,ai-search"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-weekly-report"
 ---
 # Weekly marketing report
 
-A plain-language briefing on what Maggie did and what it achieved: posts published, Google Search Console numbers against the period before, how the site shows up in AI answers, which articles work and which do not, and what needs the user. It ends with two or three next steps the user can say yes to. Every number comes from a CMO.so tool; nothing is estimated.
+A plain-language briefing on what Maggie did and what it achieved: posts published, Google Search Console numbers against the period before, visitors from Google Analytics (including visits from AI assistants), how the site shows up in AI answers, which articles work and which do not, and what needs the user. It ends with two or three next steps the user can say yes to. Every number comes from a CMO.so tool; nothing is estimated.
 
 ## When to use
 - "How did we do", "weekly report", "results this month", Monday reviews, before a team meeting.
@@ -30,6 +30,7 @@ A plain-language briefing on what Maggie did and what it achieved: posts publish
 0. `reports_list` `{kind: "weekly"}`: when Ops Autopilot already wrote this Monday's report (`cmo-ops-autopilot`), read it with `report_get` and build on it (its numbers, what Maggie did, what needs the user) instead of repeating the same calls; fill in only what it leaves out.
 1. `results_summary` with `days: "7"` (or `"30"`): posts published, ideas waiting, AI visibility average.
 2. `gsc_status_get`. If connected, `gsc_performance_get` with `period: "30d"` (it also accepts `"90d"` and `"12m"`, nothing shorter): totals for clicks, impressions, CTR and average position, the previous period and the change, the best day, and up to eight top pages. If it answers `needs_sync`, say the numbers have not been fetched yet. If not connected, note it, offer `gsc_connect_link` once (the user signs in with the Google account that manages the site in Search Console), and continue.
+2b. `ga4_status_get`. If Google Analytics is connected with a property, `ga4_performance_get` with `period: "30d"`: sessions, users, engagement rate and key events against the period before, the channels visitors came from, top landing pages, and `ai` (visits from ChatGPT, Perplexity, Gemini, Copilot, Claude …, their share of all sessions). Use `ga4_ai_traffic_get` when AI visits are worth a closer look (which assistant sent people to which page). `needs_property` means the user still has to choose the property (`cmo-tracking-setup`); `needs_sync` means not fetched yet. If not connected, note it, offer `ga4_connect_link` once, and continue.
 3. `ai_visibility_get`: average score, watched prompts with score, position and cited pages, 30-day trend. If it reports no checks yet, that is "not measured", not zero.
 4. `content_performance_list` with `sort: "clicks"` (top articles), then with `band: "no_traffic"` (tracked articles not getting traffic yet). Each item carries its band (`no_data`, `no_traffic`, `emerging`, `strong`) and a suggested `next_step`; `counts` gives how many articles sit in each band.
 5. `inbox_list`: anything waiting.
@@ -49,6 +50,7 @@ Look for meaningful changes, not every change. Rough rules of thumb:
 - **Cold start.** If nothing has been published yet or Search Console has no data for the period, skip the performance lines. Say what is ready (site verified, ideas planned, prompts watched) and what will produce the first numbers; never show empty metrics as zeros or a decline.
 - **Separate cause from coincidence.** Only link a change to an action when the timing and the pages match (for example, the rewritten article is the one whose clicks rose). Otherwise say "we can't tell yet why".
 - **Impressions up, clicks flat** usually points at titles and descriptions; **position improving, impressions flat** at low search demand. Phrase these as likely reasons, not facts.
+- **Three AI signals, three meanings.** AI visibility is how often AI answers mention the site (our checks); Google Analytics' AI visits are people who clicked a link in an AI answer; Search Console counts Google only. Never add them up or swap one for another, and say which one a number is.
 - **AI visibility** with only a few watched prompts is fragile; one prompt changing can move the average a lot. Say how many prompts it is based on.
 - Search Console data lags by a couple of days and is sometimes revised; if `synced_at` is old, mention when the numbers are from.
 
@@ -57,10 +59,11 @@ Order is fixed; keep each section to a few lines.
 
 1. **This week** — posts published, ideas waiting, AI visibility score. One sentence verdict a founder would repeat, built only from the numbers, with at most one concern stated calmly (none when everything is healthy).
 2. **Search** — clicks, impressions, CTR, position, each with the change against the period before; best day if shown; top two or three pages.
-3. **AI answers** — score and how many prompts; prompts where the site is mentioned or cited; pages cited. If not measured, say so and how monitoring starts (`cmo-ai-visibility`).
-4. **Content** — top two or three articles by clicks; two or three in the `no_traffic` band, with the band counts in one line.
-5. **Waiting for you** — inbox items in one line each, failures first.
-6. **Next steps** — up to three (fewer when the data is clean; never pad), each a concrete action mapped to a skill, naming the evidence behind it (the query, page, prompt or post and its number) and who acts and when ("you, this week"; "Maggie, after you approve"). A step with no evidence in this period's data is dropped. A step the user declined recently is not repeated in the same words unless the evidence changed; then say what changed. If a step needs a choice, end with one decision line: option A and its trade-off, option B and its trade-off, the recommendation.
+3. **Visitors** — Google Analytics sessions, users, engagement rate and key events with the change; the top two channels; visits from AI assistants (number, share of all, the main assistants). Leave the section out if Google Analytics isn't connected, with one line on connecting it.
+4. **AI answers** — score and how many prompts; prompts where the site is mentioned or cited; pages cited. If not measured, say so and how monitoring starts (`cmo-ai-visibility`).
+5. **Content** — top two or three articles by clicks; two or three in the `no_traffic` band, with the band counts in one line.
+6. **Waiting for you** — inbox items in one line each, failures first.
+7. **Next steps** — up to three (fewer when the data is clean; never pad), each a concrete action mapped to a skill, naming the evidence behind it (the query, page, prompt or post and its number) and who acts and when ("you, this week"; "Maggie, after you approve"). A step with no evidence in this period's data is dropped. A step the user declined recently is not repeated in the same words unless the evidence changed; then say what changed. If a step needs a choice, end with one decision line: option A and its trade-off, option B and its trade-off, the recommendation.
 
 | Signal | Next step | Skill |
 |---|---|---|
@@ -70,6 +73,8 @@ Order is fixed; keep each section to a few lines.
 | Watched prompts not citing the site | Add answer-style content for them | `cmo-ai-visibility` |
 | LinkedIn drafts or failures waiting | Clear them | `cmo-daily` |
 | Search Console not connected | Connect it in the app | `dashboard_link` (`autopilot`) |
+| Google Analytics not connected | Offer the sign-in link | `ga4_connect_link` (`cmo-tracking-setup`) |
+| AI assistants send visits to a page | Keep it current; add answer-style sections for related questions | `cmo-ai-visibility` |
 
 ### 4. Offer
 Ask which next step to start. Do not start any of them unprompted.
@@ -93,6 +98,7 @@ Weekly report — example.com, <date range>
 
 This week: 5 posts published · 12 ideas waiting · AI visibility 41 (8 prompts)
 Search (30 days vs previous): clicks 312 (+18%) · impressions 9,840 (+6%) · CTR 3.2% · avg position 14.1 (from 15.0)
+Visitors (30 days vs previous): sessions 2,140 (+12%) · engaged 58% · 31 key events · Organic Search 61% · AI assistants 44 visits (2.1%: ChatGPT 30, Perplexity 9)
 AI answers: mentioned for 3 of 8 prompts; cited pages: /pricing, /blog/x
 Content: top — … ; no clicks yet — …
 Waiting for you: 2 LinkedIn drafts

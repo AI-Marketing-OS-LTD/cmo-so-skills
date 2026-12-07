@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "ai-search,chatgpt,perplexity,google-ai-mode"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-ai-visibility-audit"
 ---
 # AI visibility audit
@@ -23,7 +23,7 @@ A one-off diagnosis of whether AI assistants (Google AI Mode, ChatGPT, Perplexit
 Not for: day-to-day score reading or live checks (`cmo-ai-visibility`), building a large prompt set (`cmo-ai-prompt-research`), working through third-party sources (`cmo-ai-citation-gaps`), rewriting a page (`cmo-aeo-content`), tracking claims over time (`cmo-ai-brand-monitoring`), robots.txt syntax and CDN rules (`cmo-technical-seo`) or whether AI agents can use the site's forms (`cmo-agent-readiness`).
 
 ## Before you start
-- With CMO.so connected: call `ai_visibility_get` (score, watched prompts, positions, the site's cited pages, 30-day trend) and `ai_visibility_prompts_list` (monitoring on/off, tracked keywords, instant checks left today). If no check has completed, say so: no data is not a score of zero.
+- With CMO.so connected: call `ai_visibility_get` (score, watched prompts, positions, the site's cited pages, 30-day trend) and `ai_visibility_prompts_list` (monitoring on/off, tracked keywords, instant checks left today). If no check has completed, say so: no data is not a score of zero. When Google Analytics is connected, `ga4_ai_traffic_get` (`period: "90d"`) adds the outcome side: visits from each AI assistant, the pages they landed on, and the change against the period before.
 - Confirm the brand name as people actually write it. If the workspace is named differently ("Acme website"), mentions may be missed; note it.
 - Without CMO.so: ask for brand, site, category, buyer and competitors, one question at a time, and ask the user to paste answers from the assistants they care about.
 - Ask the market. CMO.so's instant check asks Google's AI; for ChatGPT or Perplexity the user (or a browsing tool) must collect answers manually. Say which engines the evidence covers.

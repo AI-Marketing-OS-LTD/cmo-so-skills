@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "all"
   channels: "cmo.so"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-closed-loop-measurement"
 ---
 # Closed-loop measurement
@@ -27,6 +27,7 @@ A change is not finished when it ships; it is finished when someone checks wheth
   - `content_performance_list` with `sort: "updated_at"` (limit up to 30), and filtered with `band` (`no_data`, `no_traffic`, `emerging`, `strong`) when needed: each tracked article's `id`, URL, clicks, impressions, position, band and suggested next step, plus `counts` per band.
   - `content_asset_get` with an article's `id` (from `content_performance_list`) for each article under review: its current metrics, up to 10 search queries it shows up for, its band, next step and reason, and the number of versions (a count only, no dates; a rewrite adds one).
   - `gsc_performance_get` with `period: "90d"` (and `"12m"` for seasonality): site totals, the change against the period before and the top pages, to see whether a page moved or the whole site moved.
+  - `ga4_performance_get` (same periods) when Google Analytics is connected: whether visitors, engagement and key events moved, and whether a landing page's sessions moved with its search clicks. A change aimed at conversions is judged on key events, not on clicks; say which key event and what it means.
 - Ask for the dates and metrics of changes outside CMO.so, and anything else that changed in the same window.
 
 ## Workflow
