@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "conversion"
   channels: "app"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-paywalls"
 ---
 # Paywalls & upgrade prompts

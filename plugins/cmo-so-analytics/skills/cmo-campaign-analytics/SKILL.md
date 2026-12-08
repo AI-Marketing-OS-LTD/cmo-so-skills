@@ -7,12 +7,12 @@ metadata:
   tier: "connected"
   funnel_stage: "all"
   channels: "cmo.so,google-search"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-campaign-analytics"
 ---
 # Campaign analytics & benchmarks
 
-Turn campaign and funnel numbers into decisions: what earned its money, where the funnel leaks, how results compare with the business's own history and with outside ranges, and what to scale, fix or stop. Organic content and search results from CMO.so sit in the same table as paid campaigns, so blog work is judged on the same footing. CMO.so supplies the Google Search and content side; paid-media, GA4 and CRM numbers come from exports the user provides, since CMO.so does not connect to those.
+Turn campaign and funnel numbers into decisions: what earned its money, where the funnel leaks, how results compare with the business's own history and with outside ranges, and what to scale, fix or stop. Organic content and search results from CMO.so sit in the same table as paid campaigns, so blog work is judged on the same footing. CMO.so supplies the Google Search, content and, when it is connected, Google Analytics 4 side (sessions, engagement, key events, channels, landing pages, AI assistant visits); paid-media and CRM numbers come from exports the user provides, since CMO.so does not connect to those.
 
 ## When to use
 - Monthly or quarterly performance reviews; "which channel works?"; "what's our ROI?"; "where do we lose people?".
@@ -27,8 +27,9 @@ Turn campaign and funnel numbers into decisions: what earned its money, where th
   - `results_summary` with `days: "30"` (or `"7"`) for posts published, ideas waiting and the AI visibility average.
   - `gsc_performance_get` with `period: "30d"`, `"90d"` or `"12m"` (no 7-day option) for clicks, impressions, CTR and average position, the change against the period before, the best day, the top pages (up to 8) and `synced_at`. If it returns `connected: false`, say Search Console is not connected (it is connected on ai.cmo.so from a computer) and continue without organic search data.
   - `gsc_queries_get` with the same `period`, `filter: "top"` and `limit` up to 30 for the queries that bring the most clicks; split them into brand and non-brand. It returns only those top queries, so the split describes them, not every click. If it returns `needs_sync`, note that query data has not been fetched yet and carry on with the totals.
+  - `ga4_status_get`, then `ga4_performance_get` with the same `period` when Google Analytics is connected with a property: sessions, users, engaged sessions, engagement rate, page views, key events and session length against the period before, sessions by day, channels (with the period before), top landing pages and visits from AI assistants. `ga4_ai_traffic_get` breaks AI visits down by assistant and landing page. Key events are what the property marks as conversions; ask what each one means before calling it a conversion. If GA4 isn't connected, use the user's export instead (`cmo-tracking-setup` connects it).
   - `content_performance_list` sorted by `clicks` (limit up to 30), plus its `counts` per band, for how each tracked article does: clicks, impressions, position and band (`no_data`, `no_traffic`, `emerging`, `strong`).
-- GA4 or other web analytics (sessions, conversions by source, funnel steps), ad-platform and CRM data always come from the user as exports or pasted tables. Without CMO.so, ask for a Search Console export too.
+- Funnel steps and revenue by source (GA4 explorations, other web analytics), ad-platform and CRM data come from the user as exports or pasted tables; so does GA4 when it isn't connected to CMO.so. Without CMO.so, ask for a Search Console export too.
 - Gate every pasted export with four checks and report what you find: missing dates or rows, columns that never change, negative values where only positives make sense (spend, clicks), and mixed time grains (daily rows among weekly ones).
 - Ask for each campaign's target before reading results: the deciding metric, the number, the date, and what happens if it is missed. Targets written after the data tend to move.
 

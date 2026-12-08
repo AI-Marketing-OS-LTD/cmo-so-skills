@@ -189,7 +189,7 @@ Each category is its own plugin, and every plugin installs `cmo-so` (the core sk
 |---|---|
 | [`cmo-connect`](plugins/cmo-so/skills/cmo-connect/SKILL.md) | Connect an AI agent to CMO.so through the MCP server (OAuth, or CLI/API key without a browser) and pick the website to work on. |
 | [`cmo-daily`](plugins/cmo-so/skills/cmo-daily/SKILL.md) | What needs the user today (LinkedIn drafts, failures, setup steps, quota) and clearing it one approved action at a time. |
-| [`cmo-weekly-report`](plugins/cmo-so/skills/cmo-weekly-report/SKILL.md) | Weekly report from CMO.so data: posts, Search Console, AI visibility, best and worst content, and two or three next steps. |
+| [`cmo-weekly-report`](plugins/cmo-so/skills/cmo-weekly-report/SKILL.md) | Weekly report from CMO.so data: posts, Search Console, Google Analytics (visitors and AI assistant visits), AI visibility, best and worst content, and two or three next steps. |
 | [`cmo-blog-planner`](plugins/cmo-so/skills/cmo-blog-planner/SKILL.md) | Plan the blog in CMO.so: ideas from links, sentences, AI generation or the sitemap, and the ordered writing plan Maggie follows. |
 | [`cmo-linkedin`](plugins/cmo-so/skills/cmo-linkedin/SKILL.md) | Run the LinkedIn queue in CMO.so: review and approve drafts, turn articles into posts, plan days, campaigns, pause and resume. |
 | [`cmo-memory`](plugins/cmo-so/skills/cmo-memory/SKILL.md) | Keep the user's lasting taste in Maggie Memory (prefer, always, never per channel) so every future post, draft and picture follows it, and show or forget what is remembered. |

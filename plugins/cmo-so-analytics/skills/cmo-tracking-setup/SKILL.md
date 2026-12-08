@@ -1,13 +1,13 @@
 ---
 name: cmo-tracking-setup
-description: "Measurement that works: GA4 and Tag Manager events, conversions, UTM conventions and server-side tracking. Use when the user says things like \"set up GA4 tracking\"; \"build a tracking plan\"; \"are my conversions firing?\"; \"create UTM links for this campaign\"; \"Google Ads and GA4 show different conversions\"; \"should we use server-side tracking or the Conversions API?\"."
+description: "Measurement that works: GA4 and Tag Manager events, conversions, UTM conventions and server-side tracking. Use when the user says things like \"set up GA4 tracking\"; \"build a tracking plan\"; \"are my conversions firing?\"; \"create UTM links for this campaign\"; \"Google Ads and GA4 show different conversions\"; \"should we use server-side tracking or the Conversions API?\". Works with the CMO.so MCP server (cmo-so plugin)."
 license: MIT
 metadata:
   category: "analytics"
-  tier: "standalone"
+  tier: "connected"
   funnel_stage: "all"
   channels: "ga4,gtm,google-ads,meta-ads"
-  version: "0.28.10"
+  version: "0.29.0"
   docs: "https://cmo.so/skills/cmo-tracking-setup"
 ---
 # Tracking & UTM setup
@@ -35,6 +35,7 @@ Build measurement that answers business questions: which actions matter, how the
    - Typical marketing-site set: CTA clicks (with location), form start and submit, lead or demo request, signup, pricing view, key content engagement, outbound clicks to booking or checkout tools.
    - Booking and scheduling tools: pass the visitor's `utm_*` values and landing page into the booking URL and check the scheduler stores them with the booking, or every booking shows as direct or as a referral from the scheduler. The widget's in-page "booking successful" event is a soft signal for funnel steps only. Count bookings and send ad conversions from the scheduler's server-side confirmation (webhook or API), deduplicated by booking ID; cancellations and reschedules update that record, they are not new conversions. List the scheduler's domain as an unwanted referral.
 3. **GA4 setup.** One property per business, a web data stream per site; enhanced measurement reviewed (turn off what duplicates custom events); internal and developer traffic filtered; unwanted referrals listed (payment providers, login and booking domains) so they do not steal credit; cross-domain measurement when the journey crosses domains; data retention set to the longest allowed (14 months on standard properties); key events (conversions) limited to real outcomes; custom dimensions registered for parameters you will report on; Google Ads and Search Console linked.
+   - **Connect GA4 to CMO.so** (when the MCP server is connected): `ga4_status_get`; if not connected, give the user `ga4_connect_link` to open (they sign in with a Google account that can read the property and allow Analytics access; never ask for a password). CMO.so picks the property whose web stream is the website. If it answers `needs_property`, list the account's properties with `ga4_properties_list`, ask which one is the website, and set it with `ga4_property_set` after the user agrees. Then `ga4_performance_get` is the first check that data arrives (sessions by day, channels, landing pages); `ga4_ai_traffic_get` shows visits from AI assistants by assistant and page. Read-only: CMO.so never changes the GA4 configuration.
 4. **Tag Manager setup.** Prefer a data layer pushed by the site for important events over click scraping. Container structure: one GA4 configuration tag, event tags per business event, triggers named by what they detect, variables for data layer keys. Single-page apps: fire page views on route changes once, not twice. Publish with version notes.
 5. **Ad platform conversions.**
    - Google Ads: import key events from GA4 or use the Google Ads tag, not both for the same action; one primary conversion per real outcome; enhanced conversions with consent; offline or CRM import (by click ID) for lead quality and revenue.
@@ -61,7 +62,7 @@ Build measurement that answers business questions: which actions matter, how the
    - Evaluate in a fixed order, first match wins: (1) no referrer and no campaign parameters = Direct; (2) a paid click ID or paid `utm_medium` (cpc, ppc, paid-*, retargeting) = Paid; (3) `utm_medium` email, referral, affiliate or sms = that channel; (4) AI assistant domain, as referrer or as a bare `utm_source` (some assistants add their own, such as `utm_source=chatgpt.com`) = AI assistants; (5) search engine = Organic Search; (6) social = Organic Social; (7) any other site = Referral. A source name alone never makes a visit paid: `utm_source=google` is also used on Business Profile and organic links.
    - Match domains exactly or by suffix, never by substring (a substring rule for `t.co` also hits `microsoft.com`; `chatgpt.com.example.org` is not an assistant).
    - Starting AI list at the time of writing, reviewed each quarter: chatgpt.com, chat.openai.com, claude.ai, gemini.google.com, perplexity.ai, copilot.microsoft.com, chat.deepseek.com, grok.com, meta.ai, chat.mistral.ai; for Chinese-speaking audiences add doubao.com, kimi.com, yiyan.baidu.com, yuanbao.tencent.com, chat.qwen.ai.
-   - Report landing pages per assistant: they show which pages AI answers send people to. Many AI apps strip the referrer, so this channel is a floor, not the full effect; read it beside CMO.so's AI visibility results (`cmo-attribution`).
+   - Report landing pages per assistant: they show which pages AI answers send people to (with GA4 connected to CMO.so, `ga4_ai_traffic_get` gives them; it matches sources by name, so compare its list with yours once). Many AI apps strip the referrer, so this channel is a floor, not the full effect; read it beside CMO.so's AI visibility results (`cmo-attribution`).
 10. **Test before trusting.** Tag Manager preview and GA4 DebugView for each event; a real test conversion on each ad platform; check values, currency and that each action counts once; check UTMs survive redirects; repeat after every site release. Write the test script into the plan.
 11. **Monitor.** Monthly: events still firing (compare counts to the month before), conversions per platform vs the CRM, share of traffic in direct and unassigned, consent rate.
    - A near-zero traffic alert (fewer visitors in 12 hours than the site ever gets at its quietest) almost always means the tag broke (a release removed it, consent blocks everything, a domain changed); its first action is checking the installation, not changing marketing.

@@ -2,7 +2,7 @@
 	"$schema": "./catalog.schema.json",
 	"name": "CMO.so marketing skills",
 	"description": "Marketing skills for AI agents, rebranded and rebuilt for CMO.so. Core skills run on the CMO.so MCP server (https://mcp.cmo.so/mcp); connected skills use it when available; standalone skills are methods that work anywhere.",
-	"version": "0.28.10",
+	"version": "0.29.0",
 	"updated": "2026-10-15",
 	"publisher": {
 		"name": "AI Marketing OS Ltd",
@@ -1077,7 +1077,7 @@
 			"name": "Weekly marketing report",
 			"category": "core",
 			"category_name": "CMO.so core (MCP)",
-			"summary": "Weekly report from CMO.so data: posts, Search Console, AI visibility, best and worst content, and two or three next steps.",
+			"summary": "Weekly report from CMO.so data: posts, Search Console, Google Analytics (visitors and AI assistant visits), AI visibility, best and worst content, and two or three next steps.",
 			"channels": [
 				"cmo.so",
 				"google-search",
@@ -1086,7 +1086,7 @@
 			"funnel_stage": "all",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.6.0",
+			"version": "0.7.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"reports_list",
@@ -1094,6 +1094,10 @@
 				"results_summary",
 				"gsc_status_get",
 				"gsc_performance_get",
+				"ga4_status_get",
+				"ga4_performance_get",
+				"ga4_ai_traffic_get",
+				"ga4_connect_link",
 				"ai_visibility_get",
 				"content_performance_list",
 				"inbox_list",
@@ -1215,7 +1219,7 @@
 				"Who reads it (the user, a manager, a client), to set the tone"
 			],
 			"outputs": [
-				"A short report in a fixed order: this week, search, AI answers, content, waiting, next steps",
+				"A short report in a fixed order: this week, search, visitors, AI answers, content, waiting, next steps",
 				"Two or three next steps, each mapped to a CMO.so skill"
 			],
 			"plugin": "cmo-so",
@@ -1694,7 +1698,7 @@
 			"funnel_stage": "awareness",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"ai_visibility_get",
@@ -1706,7 +1710,8 @@
 				"ops_autopilot_get",
 				"reports_list",
 				"report_save",
-				"ideas_add_list"
+				"ideas_add_list",
+				"ga4_ai_traffic_get"
 			],
 			"pairs_with": [
 				"cmo-ai-visibility-audit",
@@ -4803,13 +4808,14 @@
 			"funnel_stage": "awareness",
 			"tier": "connected",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"ai_visibility_get",
 				"ai_visibility_prompts_list",
 				"ai_visibility_prompt_check",
-				"ai_visibility_prompt_result"
+				"ai_visibility_prompt_result",
+				"ga4_ai_traffic_get"
 			],
 			"pairs_with": [
 				"cmo-ai-visibility",
@@ -9847,11 +9853,18 @@
 				"meta-ads"
 			],
 			"funnel_stage": "all",
-			"tier": "standalone",
+			"tier": "connected",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
-			"mcp_tools": [],
+			"mcp_tools": [
+				"ga4_status_get",
+				"ga4_connect_link",
+				"ga4_properties_list",
+				"ga4_property_set",
+				"ga4_performance_get",
+				"ga4_ai_traffic_get"
+			],
 			"pairs_with": [
 				"cmo-attribution",
 				"cmo-ads-launch"
@@ -10160,13 +10173,16 @@
 			"funnel_stage": "all",
 			"tier": "connected",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"results_summary",
 				"gsc_performance_get",
 				"content_performance_list",
-				"gsc_queries_get"
+				"gsc_queries_get",
+				"ga4_status_get",
+				"ga4_performance_get",
+				"ga4_ai_traffic_get"
 			],
 			"pairs_with": [
 				"cmo-attribution",
@@ -10308,12 +10324,14 @@
 			"funnel_stage": "all",
 			"tier": "connected",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"results_summary",
 				"report_overview_get",
 				"gsc_performance_get",
+				"ga4_performance_get",
+				"ga4_ai_traffic_get",
 				"ai_visibility_get",
 				"maggie_actions_list",
 				"content_performance_list"
@@ -10422,13 +10440,14 @@
 			"funnel_stage": "all",
 			"tier": "connected",
 			"status": "shipped",
-			"version": "0.1.0",
+			"version": "0.2.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"maggie_actions_list",
 				"content_performance_list",
 				"gsc_performance_get",
-				"content_asset_get"
+				"content_asset_get",
+				"ga4_performance_get"
 			],
 			"pairs_with": [
 				"cmo-ab-testing",
