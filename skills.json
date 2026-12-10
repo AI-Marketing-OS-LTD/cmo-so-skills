@@ -2,7 +2,7 @@
 	"$schema": "./catalog.schema.json",
 	"name": "CMO.so marketing skills",
 	"description": "Marketing skills for AI agents, rebranded and rebuilt for CMO.so. Core skills run on the CMO.so MCP server (https://mcp.cmo.so/mcp); connected skills use it when available; standalone skills are methods that work anywhere.",
-	"version": "0.29.0",
+	"version": "0.30.0",
 	"updated": "2026-10-15",
 	"publisher": {
 		"name": "AI Marketing OS Ltd",
@@ -15043,6 +15043,84 @@
 			],
 			"plugin": "cmo-so-website",
 			"skill_file": "plugins/cmo-so-website/skills/cmo-wp-booking/SKILL.md"
+		},
+		{
+			"id": "cmo-desk-booking",
+			"name": "book.cmo.so booking page",
+			"category": "website",
+			"category_name": "Website (WordPress)",
+			"summary": "Run a business's book.cmo.so page and its bookings through the CMO.so MCP — start the page from the business's own website, pick and switch templates, put it on the business's own domain, take it live, and handle the day's bookings, takeaway orders, tables and messages — one approved change at a time. For businesses without a WordPress site.",
+			"channels": [
+				"book.cmo.so"
+			],
+			"funnel_stage": "conversion",
+			"tier": "core",
+			"status": "shipped",
+			"version": "0.1.0",
+			"brand": "CMO.so",
+			"mcp_tools": [
+				"desk_storefront_get",
+				"desk_storefront_set",
+				"desk_clone_preview",
+				"desk_clone_apply",
+				"desk_domain_status",
+				"desk_domain_set",
+				"desk_domain_remove",
+				"desk_requests_list",
+				"desk_request_get",
+				"desk_request_change",
+				"desk_request_create",
+				"desk_availability",
+				"desk_service_orders"
+			],
+			"pairs_with": [
+				"cmo-wp-booking",
+				"cmo-wp-clone"
+			],
+			"url": "https://cmo.so/skills/cmo-desk-booking",
+			"references": [
+				{
+					"repo": "CMO.so internal (private)",
+					"skill": "maggie-booking",
+					"path": null,
+					"commit": null,
+					"license": "proprietary (our own, private)",
+					"usage": "internal (our own work)",
+					"url": null
+				},
+				{
+					"repo": "CMO.so internal (private)",
+					"skill": "maggie-service-booking",
+					"path": null,
+					"commit": null,
+					"license": "proprietary (our own, private)",
+					"usage": "internal (our own work)",
+					"url": null
+				}
+			],
+			"triggers": [
+				"make me a booking page",
+				"start my booking page from my website",
+				"switch my booking page to another template",
+				"put my booking page on my own domain",
+				"is my booking page live?",
+				"any new bookings today?",
+				"confirm the 3pm booking",
+				"move Sarah's appointment to Friday at 11",
+				"add a table for 4 tonight at 7 for Tom",
+				"get the cmo.so team to build my page"
+			],
+			"inputs": [
+				"A CMO.so website with Maggie Desk (menu, hours and team set up in the Desk tab, or brought in from the business's own website)",
+				"For a clone: the business's own website address",
+				"For an own domain: access to the domain's DNS at its provider (the owner adds the record)"
+			],
+			"outputs": [
+				"A live book.cmo.so page on the chosen template, with the business's real words, photos, menu and hours",
+				"Bookings, orders, tables and messages confirmed, moved, cancelled or added as asked"
+			],
+			"plugin": "cmo-so-website",
+			"skill_file": "plugins/cmo-so-website/skills/cmo-desk-booking/SKILL.md"
 		},
 		{
 			"id": "cmo-wp-shop",

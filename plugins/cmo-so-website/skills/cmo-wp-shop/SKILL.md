@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "conversion"
   channels: "wordpress"
-  version: "0.29.0"
+  version: "0.30.0"
   docs: "https://cmo.so/skills/cmo-wp-shop"
 ---
 # WordPress online shop

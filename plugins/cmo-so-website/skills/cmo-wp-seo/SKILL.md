@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "wordpress,google-search"
-  version: "0.29.0"
+  version: "0.30.0"
   docs: "https://cmo.so/skills/cmo-wp-seo"
 ---
 # WordPress SEO

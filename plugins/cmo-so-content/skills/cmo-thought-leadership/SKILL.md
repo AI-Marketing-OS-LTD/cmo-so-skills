@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "linkedin,x"
-  version: "0.29.0"
+  version: "0.30.0"
   docs: "https://cmo.so/skills/cmo-thought-leadership"
 ---
 # Founder thought leadership

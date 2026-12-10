@@ -1,7 +1,7 @@
 {
 	"name": "cmo-so-website",
-	"version": "0.29.0",
-	"description": "CMO.so Website (WordPress) skills (20): WordPress site builder, WordPress child theme, WordPress design from a reference site, WordPress page FAQs, WordPress page pictures, WordPress migration to Maggie Core…. Installs the cmo-so core plugin with it.",
+	"version": "0.30.0",
+	"description": "CMO.so Website (WordPress) skills (21): WordPress site builder, WordPress child theme, WordPress design from a reference site, WordPress page FAQs, WordPress page pictures, WordPress migration to Maggie Core…. Installs the cmo-so core plugin with it.",
 	"author": {
 		"name": "AI Marketing OS Ltd",
 		"email": "maggie@cmo.so",
@@ -17,12 +17,12 @@
 		"website",
 		"ai-search",
 		"blog",
+		"book.cmo.so",
 		"facebook",
 		"google-search",
 		"google_business",
 		"instagram",
-		"linkedin",
-		"wordpress"
+		"linkedin"
 	],
 	"dependencies": [
 		"cmo-so"
