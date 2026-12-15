@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "wordpress,google-search"
-  version: "0.30.0"
+  version: "0.31.0"
   docs: "https://cmo.so/skills/cmo-wp-seo"
 ---
 # WordPress SEO
@@ -23,8 +23,13 @@ fixes the most valuable problems first and never changes a ranking page's addres
 - Not for writing blog posts (CMO.so's blog autopilot) or link building (`cmo-link-building`).
 
 ## Before you start
-- `wp_site_status`: who outputs SEO. If a plugin (Rank Math, Yoast…) does, Maggie fields are stored but not shown
-  until the plugin is off; run `wp_seo_import` first so nothing is lost, then the owner deactivates the plugin.
+- `wp_site_status`: who outputs SEO.
+  - **Rank Math** with the Maggie bridge (Maggie Press 0.4+ or Maggie Core 0.53+; `wp_rank_math_status` says):
+    keep Rank Math. `wp_seo_get`/`wp_seo_set` and `wp_redirects_list`/`wp_redirect_set` then read and write
+    Rank Math's own fields and redirections, so the owner sees every change in Rank Math's screens. See
+    "Rank Math sites" below. Without the bridge the tools say what to install.
+  - Another plugin (Yoast…), or the owner wants to leave Rank Math: Maggie fields are stored but not shown until
+    the plugin is off; run `wp_seo_import` first so nothing is lost, then the owner deactivates the plugin.
 - `brand_get` for services, region and the business's own words.
 - With Search Console connected, `gsc_queries_get` per page for the queries it already earns impressions on;
   those words decide the keyword, not guesses.
@@ -55,6 +60,31 @@ fixes the most valuable problems first and never changes a ranking page's addres
 6. **Site-wide**: homepage title and description, separator and default share picture with `wp_seo_site_set`.
 7. **Re-audit** and report what changed and what's left.
 
+## Rank Math sites
+Rank Math free, driven through the bridge (`wp_rank_math_*`). Read before writing; every write answers before → after.
+- **Per page/post/term**: `wp_rank_math_meta_get` shows the stored fields, the SEO score Rank Math last computed in
+  the editor and what it will output (template variables resolved). `wp_rank_math_meta_set` changes title,
+  description, focus keywords (≤ 5, the first is the main one), robots, canonical, share fields, primary
+  category, pillar flag and breadcrumb title; `null` returns a field to the site template. `schema` sets a post's
+  article type (Article / BlogPosting / NewsArticle), `none` or `default`; other schema types stay in Rank
+  Math's Schema Generator. Categories and tags: `type: "term"` with the term id.
+- **Templates and site settings**: `wp_rank_math_settings_get` per group (`titles` for title/description
+  templates and robots per post type, `sitemap` for what's in it, `general` for robots.txt, breadcrumbs, links,
+  `instant-indexing`). Change with `wp_rank_math_settings_set` (on/off settings take "on"/"off"). Credentials
+  (Google, Bing, licence keys) are never read or written.
+- **Sitemap**: the sitemap index is at the address `wp_rank_math_status` gives. Change what's in it with
+  `sitemap` settings; `wp_rank_math_sitemap_clear` rebuilds it.
+- **Modules**: `wp_rank_math_settings_set` `modules` turns free modules on or off (redirections, 404-monitor,
+  instant-indexing, image-seo, local-seo, …). Ask before switching one off: it can remove output the site relies on.
+- **Redirections**: `wp_rank_math_redirections` lists them (hits, last hit); `wp_rank_math_redirection_set`
+  adds or changes one (exact by default, or contains/start/end/regex; 301/302/307/410/451) or sets ids active,
+  inactive or trashed. Loops are refused.
+- **404s**: `wp_rank_math_404` (most hits first) → redirect each real old page to the page that replaced it
+  with `wp_rank_math_redirection_set`; then `wp_rank_math_404_delete` the fixed rows. Bot noise (wp-login,
+  .env, random .php) needs no redirect.
+- **IndexNow**: `wp_rank_math_indexnow_submit` tells Bing and Yandex about new or changed pages (Google doesn't
+  use IndexNow).
+
 ## Output
 - Audit table: severity · issue · page · detail, with counts per issue.
 - Change log: page · field · before → after.
@@ -72,6 +102,8 @@ fixes the most valuable problems first and never changes a ranking page's addres
 - Never promise rankings, traffic or timelines; never invent reviews, ratings or awards for structured data.
 - Don't add structured data for things the page doesn't show (ratings, prices, events).
 - Don't change titles of pages that rank well without showing the user their current queries first.
+- On a Rank Math site, don't turn off modules or change robots/sitemap settings for a whole post type without
+  the owner's yes: one setting can take hundreds of pages out of Google.
 
 ## Related skills
 - `cmo-wp-faq` — questions that also become FAQ structured data.

@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "consideration"
   channels: "google-search"
-  version: "0.30.0"
+  version: "0.31.0"
   docs: "https://cmo.so/skills/cmo-competitor-research"
 ---
 # Competitor research
