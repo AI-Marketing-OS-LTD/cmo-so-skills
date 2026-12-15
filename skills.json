@@ -2,7 +2,7 @@
 	"$schema": "./catalog.schema.json",
 	"name": "CMO.so marketing skills",
 	"description": "Marketing skills for AI agents, rebranded and rebuilt for CMO.so. Core skills run on the CMO.so MCP server (https://mcp.cmo.so/mcp); connected skills use it when available; standalone skills are methods that work anywhere.",
-	"version": "0.31.0",
+	"version": "0.32.0",
 	"updated": "2026-10-15",
 	"publisher": {
 		"name": "AI Marketing OS Ltd",
@@ -14613,7 +14613,7 @@
 			"funnel_stage": "awareness",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.2.0",
+			"version": "0.3.0",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"wp_site_status",
@@ -14627,6 +14627,8 @@
 				"wp_rank_math_status",
 				"wp_rank_math_meta_get",
 				"wp_rank_math_meta_set",
+				"wp_rank_math_schema_get",
+				"wp_rank_math_schema_set",
 				"wp_rank_math_settings_get",
 				"wp_rank_math_settings_set",
 				"wp_rank_math_sitemap_clear",

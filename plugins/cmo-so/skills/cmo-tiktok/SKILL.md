@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "tiktok"
-  version: "0.31.0"
+  version: "0.32.0"
   docs: "https://cmo.so/skills/cmo-tiktok"
 ---
 # TikTok queue

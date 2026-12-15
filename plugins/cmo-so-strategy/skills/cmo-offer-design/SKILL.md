@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "conversion"
   channels: ""
-  version: "0.31.0"
+  version: "0.32.0"
   docs: "https://cmo.so/skills/cmo-offer-design"
 ---
 # Offer design

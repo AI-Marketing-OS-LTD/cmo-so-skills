@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "wordpress,google-search"
-  version: "0.31.0"
+  version: "0.32.0"
   docs: "https://cmo.so/skills/cmo-wp-seo"
 ---
 # WordPress SEO
@@ -25,9 +25,11 @@ fixes the most valuable problems first and never changes a ranking page's addres
 ## Before you start
 - `wp_site_status`: who outputs SEO.
   - **Rank Math** with the Maggie bridge (Maggie Press 0.4+ or Maggie Core 0.53+; `wp_rank_math_status` says):
-    keep Rank Math. `wp_seo_get`/`wp_seo_set` and `wp_redirects_list`/`wp_redirect_set` then read and write
-    Rank Math's own fields and redirections, so the owner sees every change in Rank Math's screens. See
-    "Rank Math sites" below. Without the bridge the tools say what to install.
+    keep Rank Math. `wp_seo_get`/`wp_seo_set`, `wp_business_set`, `wp_seo_site_set` and
+    `wp_redirects_list`/`wp_redirect_set` then read and write Rank Math's own fields, Local SEO and redirections
+    (Maggie's own fields are kept in step), so the owner sees every change in Rank Math's screens. Every preview
+    says where it writes and shows each field before → after. See "Rank Math sites" below. Without the bridge
+    the tools say what to install.
   - Another plugin (Yoast…), or the owner wants to leave Rank Math: Maggie fields are stored but not shown until
     the plugin is off; run `wp_seo_import` first so nothing is lost, then the owner deactivates the plugin.
 - `brand_get` for services, region and the business's own words.
@@ -62,15 +64,25 @@ fixes the most valuable problems first and never changes a ranking page's addres
 
 ## Rank Math sites
 Rank Math free, driven through the bridge (`wp_rank_math_*`). Read before writing; every write answers before → after.
-- **Per page/post/term**: `wp_rank_math_meta_get` shows the stored fields, the SEO score Rank Math last computed in
-  the editor and what it will output (template variables resolved). `wp_rank_math_meta_set` changes title,
-  description, focus keywords (≤ 5, the first is the main one), robots, canonical, share fields, primary
+- **Per page/post/term/author**: `wp_rank_math_meta_get` shows the stored fields, the SEO score Rank Math last
+  computed in the editor and what it will output (template variables resolved). `wp_rank_math_meta_set` changes
+  title, description, focus keywords (≤ 5, the first is the main one), robots, canonical, share fields, primary
   category, pillar flag and breadcrumb title; `null` returns a field to the site template. `schema` sets a post's
-  article type (Article / BlogPosting / NewsArticle), `none` or `default`; other schema types stay in Rank
-  Math's Schema Generator. Categories and tags: `type: "term"` with the term id.
+  article type (Article / BlogPosting / NewsArticle), `WebPage` (a plain web page: no article, WebPage, the
+  business and breadcrumbs stay), `none` or `default`. Categories and tags: `type: "term"` with the term id;
+  authors: `type: "user"` with the user id.
+- **Schema of any type** (bridge 1.1: Maggie Core 0.54+ / Maggie Press 0.5+): `wp_rank_math_schema_get` shows
+  every schema on a page in full; `wp_rank_math_schema_set` adds or replaces Service, FAQPage, LocalBusiness,
+  Product, Event, HowTo… (one per type, `@type` + properties; Rank Math variables such as `%seo_title%` work),
+  removes types, or `replace_all`. Only real facts (prices, ratings, dates). Service pages: a Service schema, or
+  `schema: "WebPage"`; never Article for a page that isn't one. Site-wide default per post type:
+  `wp_rank_math_settings_set` titles, key pt_page_default_rich_snippet ("off" keeps WebPage through the bridge).
+- **Maggie → Rank Math**: when Maggie's own fields hold newer copy than Rank Math (a site that kept Rank Math
+  after Maggie wrote its SEO), `wp_seo_import` with `copy_to: "rank_math"` (and `pages`) copies only the fields
+  that differ; its preview lists each page and field before → after. Plain `wp_seo_import` goes the other way.
 - **Templates and site settings**: `wp_rank_math_settings_get` per group (`titles` for title/description
-  templates and robots per post type, `sitemap` for what's in it, `general` for robots.txt, breadcrumbs, links,
-  `instant-indexing`). Change with `wp_rank_math_settings_set` (on/off settings take "on"/"off"). Credentials
+  templates, default schema and robots per post type, local business and knowledge graph, social profiles;
+  `sitemap` for what's in it, `general` for robots.txt, breadcrumbs, links, `instant-indexing`, `bridge`). Change with `wp_rank_math_settings_set` (on/off settings take "on"/"off"). Credentials
   (Google, Bing, licence keys) are never read or written.
 - **Sitemap**: the sitemap index is at the address `wp_rank_math_status` gives. Change what's in it with
   `sitemap` settings; `wp_rank_math_sitemap_clear` rebuilds it.

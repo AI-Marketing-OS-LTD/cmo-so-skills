@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "google-search"
-  version: "0.31.0"
+  version: "0.32.0"
   docs: "https://cmo.so/skills/cmo-international-seo"
 ---
 # International SEO & localisation
