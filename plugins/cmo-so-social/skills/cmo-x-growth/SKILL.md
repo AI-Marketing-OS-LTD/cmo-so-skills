@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "x"
-  version: "0.32.0"
+  version: "0.33.0"
   docs: "https://cmo.so/skills/cmo-x-growth"
 ---
 # X (Twitter) growth

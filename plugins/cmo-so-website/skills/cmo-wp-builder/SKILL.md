@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "all"
   channels: "wordpress"
-  version: "0.32.0"
+  version: "0.33.0"
   docs: "https://cmo.so/skills/cmo-wp-builder"
 ---
 # WordPress site builder
@@ -72,7 +72,11 @@ ones to the specialised `cmo-wp-` skills.
 5. **Keep Maggie Core current**: `wp_theme_updates` says when a newer version is out; `wp_theme_update`
    installs it after the owner agrees (checksum-checked, homepage compared before and after, rolled back by itself
    if the site breaks; `rollback_to` puts a kept version back). The site's look isn't touched: it lives in the
-   database and the child theme.
+   database and the child theme. `product: "maggie-press"` does the same for the Maggie Press plugin (0.6+; an
+   older Maggie Press is installed once by hand). Automatic updates: `wp_auto_update_set` (product, on) turns them
+   on or off, the same switch as wp-admin's "Enable auto-updates"; only when the owner asks, and say that
+   WordPress then installs signed releases by itself, keeps the old version and puts it back if the homepage
+   breaks.
 6. **Check the result** the tool returns (`check`: the page opens, one H1, a title). For anything visual, look
    at the page (or ask the user to) on a phone and a computer.
 7. **Offer the undo**: `wp_page_undo` puts a page back to the version before the last change; `wp_element_undo`

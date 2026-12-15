@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "instagram,tiktok,youtube,linkedin,facebook"
-  version: "0.32.0"
+  version: "0.33.0"
   docs: "https://cmo.so/skills/cmo-ad-video"
 ---
 # Ad video maker
