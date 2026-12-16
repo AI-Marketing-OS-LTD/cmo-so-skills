@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "xiaohongshu,wechat,douyin,weibo,zhihu,bilibili"
-  version: "0.33.0"
+  version: "0.34.0"
   docs: "https://cmo.so/skills/cmo-china-social"
 ---
 # Chinese social platforms

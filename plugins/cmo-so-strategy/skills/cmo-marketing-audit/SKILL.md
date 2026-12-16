@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "all"
   channels: "website"
-  version: "0.33.0"
+  version: "0.34.0"
   docs: "https://cmo.so/skills/cmo-marketing-audit"
 ---
 # Marketing audit
