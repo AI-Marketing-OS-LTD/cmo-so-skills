@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "conversion"
   channels: "website"
-  version: "0.34.0"
+  version: "0.35.0"
   docs: "https://cmo.so/skills/cmo-landing-page-builder"
 ---
 # Landing page builder

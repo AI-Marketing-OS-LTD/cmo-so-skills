@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "google-search"
-  version: "0.34.0"
+  version: "0.35.0"
   docs: "https://cmo.so/skills/cmo-seo-opportunities"
 ---
 # SEO opportunities

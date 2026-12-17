@@ -1,13 +1,13 @@
 ---
 name: cmo-desk-booking
-description: "Run a business's book.cmo.so page and its bookings through the CMO.so MCP — start the page from the business's own website, pick and switch templates, put it on the business's own domain, take it live, and handle the day's bookings, takeaway orders, tables and messages — one approved change at a time. For businesses without a WordPress site. Use when the user says things like \"make me a booking page\"; \"start my booking page from my website\"; \"switch my booking page to another template\"; \"put my booking page on my own domain\"; \"is my booking page live?\"; \"any new bookings today?\". Needs the CMO.so MCP server."
+description: "Run a business's book.cmo.so page, its AI phone receptionist and its bookings through the CMO.so MCP — the page from the business's own website, a ready template or one of its own, its own domain; menu, team, hours and rules; the phone line, voice and calls; and the day's bookings, takeaway orders, tables and messages — one approved change at a time. Use when the user says things like \"make me a booking page\"; \"start my booking page from my website\"; \"switch my booking page to another template\"; \"put my booking page on my own domain\"; \"is my booking page live?\"; \"any new bookings today?\". Needs the CMO.so MCP server."
 license: MIT
 metadata:
   category: "website"
   tier: "core"
   funnel_stage: "conversion"
   channels: "book.cmo.so"
-  version: "0.34.0"
+  version: "0.35.0"
   docs: "https://cmo.so/skills/cmo-desk-booking"
 ---
 # book.cmo.so booking page
@@ -15,7 +15,7 @@ metadata:
 Maggie Desk keeps a business's menu, hours, team and the requests it receives; book.cmo.so is its free public page
 (appointments, takeaway orders, table reservations or enquiries) on one of the templates at book.cmo.so/templates,
 answered on the phone by the AI receptionist when the business has a phone plan. This skill runs both through the
-CMO.so MCP, for businesses without a WordPress site (those use cmo-wp-booking).
+CMO.so MCP. On a Maggie Core WordPress site, bookings taken by the website itself are cmo-wp-booking.
 
 ## When to use
 - The owner wants a booking page without a website, or a better one than their current site.
@@ -42,7 +42,22 @@ CMO.so MCP, for businesses without a WordPress site (those use cmo-wp-booking).
 5. **The day's requests**: `desk_requests_list` (dates, type, status, search) and `desk_request_get`;
    `desk_availability` before offering a time; `desk_request_change` to confirm, complete, mark no-show, cancel or
    move; `desk_request_create` for one taken at the desk. The customer is told as usual.
-6. **Done for you**: when the owner would rather we build it, point them to book.cmo.so/services (a clone onto a
+6. **What can be booked**: `desk_knowledge_get` first. Bring a menu, FAQs, team or hours in with
+   `desk_import_preview` (Fresha page, CSV, files or text), show it, then `desk_import_apply`. One change at a time:
+   `desk_service_save`, `desk_staff_save`, `desk_faq_save`, `desk_hours_set`, `desk_closure_add`, `desk_promotion_save`,
+   `desk_notes_set`. How bookings are taken (notice, confirming, who gets the emails): `desk_settings_get` / `_set`.
+7. **The phone**: `desk_phone_get` (number, when Maggie answers, the number the page shows, voice), then `desk_phone_set`
+   and `desk_voice_set`. No number yet: `desk_number_search`, say the number and its monthly price, then
+   `desk_number_get`. Check a change with `desk_phone_test` and a real call; cancel the test booking after.
+   `desk_calls_list` and `desk_call_get` show what was said; correct what was wrong in what Maggie knows.
+8. **The page's words and photos**: `desk_page_get`, then `desk_page_set` with only what changes (or `restore`).
+9. **A template of its own**: `desk_template_guide` first. Upload the pictures (`desk_template_file`), save a draft
+   (`desk_template_save`), fix every problem in the answer, look at `preview_url` at 390, 768 and 1440 px, show it to
+   the owner, and only after their yes `desk_template_publish`. Going back is publishing an older version. Only for the
+   business's own design or one it may use; never a copy of another company's page.
+10. **Branches, customers, money**: `desk_branches_list`; `desk_customers_list`; `desk_takings_get`; deposits with
+   `desk_stripe_link` (the owner signs in on Stripe's page), then `collect` in `desk_storefront_set`.
+11. **Done for you**: when the owner would rather we build it, point them to book.cmo.so/services (a clone onto a
    template in 1–3 working days, or a professional build); `desk_service_orders` shows what they asked for.
 
 ## Output
@@ -60,6 +75,10 @@ CMO.so MCP, for businesses without a WordPress site (those use cmo-wp-booking).
 - Never put a premium template, own domain or paid add-on in front of the owner as included when the answer says
   it needs a plan; quote the plan name from the refusal.
 - Never ask for card details, Stripe keys or DNS provider passwords.
+- Phone plans and credits are changed by the owner on the plan page; new webhooks and desk keys are made by them in the
+  dashboard, where the secret is shown once.
+- Removing a treatment or team member can't be undone: offer hiding or inactive first.
+- Customer details and call transcripts are personal data: use them only for what was asked.
 
 ## Related skills
 - cmo-wp-booking: the same work on a Maggie Core WordPress site.
