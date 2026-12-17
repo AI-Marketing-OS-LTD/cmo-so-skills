@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "all"
   channels: "wordpress"
-  version: "0.35.0"
+  version: "0.35.1"
   docs: "https://cmo.so/skills/cmo-wp-operation"
 ---
 # Maggie Operation daily check
@@ -88,6 +88,12 @@ For a scheduled agent: `Run the cmo-wp-operation skill for example.com (Routine 
 - Every alert explained in plain words with the next step.
 - Numbers exactly as the tools return them; no estimates.
 - Nothing listed that the tools didn't return.
+- **A name the user sees is not always a plugin.** When the user names a wp-admin menu or label ("I have Maggie
+  Press"), find what registers it before saying it is or isn't installed: the theme (Maggie Core adds its own
+  menu), a plugin (`wp_plugins_list`, active and inactive) or a must-use plugin. A theme menu and a plugin can carry
+  the same name: Maggie Core's menu was called Maggie Press until 0.58.1 while the Maggie Press plugin is a separate
+  install. Say which one it is ("the Maggie menu comes from the theme; the plugin is not installed"), and ask for a
+  screenshot of the admin menu when the tools disagree with what the user sees.
 
 ## Guardrails
 - Changes in CMO.so take two calls: a preview first, shown to the user, then `confirm: true` with the

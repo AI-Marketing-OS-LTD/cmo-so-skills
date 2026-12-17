@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "consideration"
   channels: "email,linkedin"
-  version: "0.35.0"
+  version: "0.35.1"
   docs: "https://cmo.so/skills/cmo-cold-email"
 ---
 # Cold email & outbound
