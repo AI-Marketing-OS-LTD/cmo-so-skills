@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "instagram"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-instagram"
 ---
 # Instagram queue
@@ -88,7 +88,7 @@ Approve with `social_approve`; change text with `social_update_copy`; skip or re
 
 ### Video posts
 A Instagram post can be a video instead of text or a picture. It goes out as a Reel (shared to the feed); no picture is needed, and the picture steps above don't apply.
-- New: `social_video_add` with `channels: ["instagram"]` (or several channels: one post each, words written for each) and a DIRECT link to a 5-30 second video file the user owns (never a platform page). In the app: Social → Write a post → the title's menu → Video.
+- New: `social_video_add` with `channels: ["instagram"]` (or several channels: one post each, words written for each) and a DIRECT link to a 5-90 second video file the user owns (never a platform page). In the app: Social → Write a post → the title's menu → Video.
 - From a post that hasn't gone out: `social_video_attach` `{id, url}` makes it a video post (its picture is removed: a video post never has one); `social_video_detach` makes it a text post again.
 - A video post gets no picture: never offer `social_image_new` or a photo for it. It is approved like any other post; after it goes out, the platform takes a minute or more to process it before it shows.
 

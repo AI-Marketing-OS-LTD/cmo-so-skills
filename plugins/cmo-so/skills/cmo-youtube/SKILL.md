@@ -1,18 +1,18 @@
 ---
 name: cmo-youtube
-description: "Run the YouTube queue in CMO.so: connect the channel, add a short video (5-30 seconds) from the app or a file link, check its title, description, tags, visibility and made-for-kids answer, get the user's approval, and follow it through YouTube's processing until it's live as a Short. Use when the user says things like \"connect my YouTube channel\"; \"post this video on YouTube\"; \"turn this clip into a YouTube Short\"; \"is my Short live yet?\"; \"why did my YouTube upload fail?\"; \"make the YouTube video unlisted\". Needs the CMO.so MCP server."
+description: "Run the YouTube queue in CMO.so: connect the channel, add a short video (5-90 seconds) from the app or a file link, check its title, description, tags, visibility and made-for-kids answer, get the user's approval, and follow it through YouTube's processing until it's live as a Short. Use when the user says things like \"connect my YouTube channel\"; \"post this video on YouTube\"; \"turn this clip into a YouTube Short\"; \"is my Short live yet?\"; \"why did my YouTube upload fail?\"; \"make the YouTube video unlisted\". Needs the CMO.so MCP server."
 license: MIT
 metadata:
   category: "core"
   tier: "core"
   funnel_stage: "awareness"
   channels: "youtube"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-youtube"
 ---
 # YouTube queue
 
-YouTube is the first video channel in CMO.so. The user gives Maggie a short video (5-30 seconds), Maggie writes its title, description and tags, the user checks them, answers the questions YouTube requires, and approves; at the next YouTube slot CMO.so uploads it to their channel. A vertical or square video becomes a **Short** by itself. Every YouTube post is approved by the user, every time: YouTube does not allow automatic uploads. This skill connects the channel and runs its queue.
+YouTube is the first video channel in CMO.so. The user gives Maggie a short video (5-90 seconds), Maggie writes its title, description and tags, the user checks them, answers the questions YouTube requires, and approves; at the next YouTube slot CMO.so uploads it to their channel. A vertical or square video becomes a **Short** by itself. Every YouTube post is approved by the user, every time: YouTube does not allow automatic uploads. This skill connects the channel and runs its queue.
 
 ## When to use
 - Anything about YouTube with CMO.so: connecting, adding a video, its details, visibility and made for kids, approving, "is it live", why an upload failed, pausing.
@@ -39,9 +39,9 @@ Rules the video must meet, and what to say when it doesn't:
 
 | The video | What happens |
 |---|---|
-| 5-30 seconds, vertical or square | Goes out as a **YouTube Short** |
-| 5-30 seconds, wide (16:9) | Goes out as a normal video, not in the Shorts feed: offer `vertical` to make it a Short |
-| Longer than 30 seconds | Pick a 5-30 second part with `start` / `end`; longer videos come later |
+| 5-90 seconds, vertical or square | Goes out as a **YouTube Short** |
+| 5-90 seconds, wide (16:9) | Goes out as a normal video, not in the Shorts feed: offer `vertical` to make it a Short |
+| Longer than the limit (90 seconds unless an admin raised it, at most 3 minutes) | Pick a part with `start` / `end` |
 | Shorter than 5 seconds | Too short: ask for a longer clip |
 | A YouTube, TikTok, Instagram or other page link | Refused: CMO.so never downloads videos from other platforms. Ask for the original file |
 
@@ -104,7 +104,7 @@ User: "Post this clip as a YouTube Short: https://example.com/media/receipts.mp4
 
 ## Quality bar
 - [ ] `social_list` read first; connection, `needs_account` and pause checked.
-- [ ] The video is a file the user owns, 5-30 seconds; never a link to another platform's page.
+- [ ] The video is a file the user owns, 5-90 seconds; never a link to another platform's page.
 - [ ] Short or video stated; a wide video offered the vertical crop.
 - [ ] Title, description and tags checked against `cmo-youtube-posts`; generations named in the preview.
 - [ ] Visibility shown; made for kids answered by the user; altered content set truthfully.

@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "tiktok"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-tiktok-posts"
 ---
 # TikTok caption writing
@@ -54,7 +54,7 @@ Before the user approves (or ask the user, with these questions):
 - **Music**: only sound the user has the rights to. A business account should use TikTok's Commercial Music Library, which is added in the TikTok app; CMO.so posts the video's own sound as it is.
 - **No other app's watermark** (a YouTube or Instagram logo): use the original file.
 - **AI**: a video made or changed a lot with AI needs TikTok's AI-generated label (set in `cmo-tiktok`); realistic AI people endorsing a product are not allowed.
-- **Length and shape**: 5-30 seconds for CMO.so, within the account's limit; vertical 9:16 fills the screen.
+- **Length and shape**: 5-90 seconds for CMO.so, within the account's limit; vertical 9:16 fills the screen.
 
 ### 4. Save and hand over
 Show the caption (with its length), the hashtags and the video check. With the user's yes, save it with `social_update_copy` (previewed). TikTok's settings and the approval happen in `cmo-tiktok`: the user chooses who can view it, comments / Duet / Stitch and the disclosure there.

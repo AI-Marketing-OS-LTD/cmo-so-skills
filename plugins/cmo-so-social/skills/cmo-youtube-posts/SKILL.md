@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "youtube"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-youtube-posts"
 ---
 # YouTube Short writing
@@ -64,7 +64,7 @@ Before the user approves, go through it (or ask the user to, with these question
 - **Music and footage**: only what the user has a licence for, or YouTube's own audio library. Copyrighted music can get the Short claimed, muted or blocked.
 - **No other platform's watermark** (a TikTok or Instagram logo): use the original file.
 - **AI**: realistic AI-made people, voices or scenes need the altered or synthetic content setting on (see `cmo-youtube`).
-- **Length and shape**: 5-30 seconds for CMO.so; vertical (9:16) or square to be a Short.
+- **Length and shape**: 5-90 seconds for CMO.so; vertical (9:16) or square to be a Short.
 
 ### 6. Save and hand over
 Show the title (with its character count), description, hashtags, tags and the video check. With the user's yes, save the title and tags with `social_youtube_set` and the description with `social_update_copy` (each previewed). Approval itself happens in `cmo-youtube`, after visibility and made for kids are answered.

@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "youtube"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-youtube-strategy"
 ---
 # YouTube channel strategy
@@ -24,7 +24,7 @@ Plans and runs a long-form YouTube channel for a business or expert: a niche nar
 - Ask, one at a time: the goal (search discovery, authority, leads, product education); the ideal viewer in one sentence; 5-10 channels in the niche; who can film and edit and how often.
 - If the channel exists, ask for YouTube Studio numbers per video: impressions, click-through rate, average view duration, retention, subscribers gained, traffic sources.
 - Works fully without CMO.so. Optional: with it connected, the site's blog topics and search queries (via `cmo-seo-opportunities`) show what the audience already searches for.
-- CMO.so posts short videos (5-30 seconds, Shorts) to a connected YouTube channel (`cmo-youtube`); long videos in this plan are uploaded by the user in YouTube Studio.
+- CMO.so posts short videos (5-90 seconds, Shorts) to a connected YouTube channel (`cmo-youtube`); long videos in this plan are uploaded by the user in YouTube Studio.
 
 ## Workflow
 1. **Position the channel.** Who (specific viewer), what problem, what you provide that others do not, why you are credible. Test: can you describe the ideal subscriber in one sentence? If not, narrow it.

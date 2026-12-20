@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "awareness"
   channels: "linkedin,x,instagram,tiktok,facebook"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-social-strategy"
 ---
 # Social media strategy
@@ -39,7 +39,7 @@ Decides where a business should show up on social, what it talks about, how ofte
    | Bluesky | Tech, science, journalism, academia, policy | Short posts, threads; custom feeds and starter packs drive discovery | Several a week |
    | Mastodon | Open-source, developer, academic and privacy-minded communities | Short posts with hashtags (the main way posts are found); each server has its own rules | A few a week; conversation over volume |
    | Reddit | Niche communities, technical buyers, honest product questions | Text posts, answers in comments | Participate before posting; follow each community's self-promotion rules |
-   | YouTube | Explainers, tutorials, reviews, search-led demand | Shorts (connected in CMO.so: 5-30 s videos, `cmo-youtube`), long video | About 3 Shorts a week if someone can film; long video weekly or less |
+   | YouTube | Explainers, tutorials, reviews, search-led demand | Shorts (connected in CMO.so: 5-90 s videos, `cmo-youtube`), long video | About 3 Shorts a week if someone can film; long video weekly or less |
    | Pinterest | Home, food, fashion, weddings, DIY, visual ecommerce | Image or video pins linking to pages | Steady weekly pinning; pins stay findable for months |
    | Telegram / Discord | An existing community or customer group | Channel posts, announcements, events | Only when the group exists |
    | Google Business Profile | Local businesses | Updates, offers, events with one photo | Weekly |

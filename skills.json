@@ -2,7 +2,7 @@
 	"$schema": "./catalog.schema.json",
 	"name": "CMO.so marketing skills",
 	"description": "Marketing skills for AI agents, rebranded and rebuilt for CMO.so. Core skills run on the CMO.so MCP server (https://mcp.cmo.so/mcp); connected skills use it when available; standalone skills are methods that work anywhere.",
-	"version": "0.35.1",
+	"version": "0.35.2",
 	"updated": "2026-10-15",
 	"publisher": {
 		"name": "AI Marketing OS Ltd",
@@ -13449,7 +13449,7 @@
 			"name": "YouTube queue",
 			"category": "core",
 			"category_name": "CMO.so core (MCP)",
-			"summary": "Run the YouTube queue in CMO.so: connect the channel, add a short video (5-30 seconds) from the app or a file link, check its title, description, tags, visibility and made-for-kids answer, get the user's approval, and follow it through YouTube's processing until it's live as a Short.",
+			"summary": "Run the YouTube queue in CMO.so: connect the channel, add a short video (5-90 seconds) from the app or a file link, check its title, description, tags, visibility and made-for-kids answer, get the user's approval, and follow it through YouTube's processing until it's live as a Short.",
 			"channels": [
 				"youtube"
 			],
@@ -13504,7 +13504,7 @@
 			],
 			"inputs": [
 				"The website (`workspace`) the YouTube channel belongs to",
-				"The video: uploaded in the CMO.so app, or a direct link to a video file (MP4 or MOV), 5-30 seconds",
+				"The video: uploaded in the CMO.so app, or a direct link to a video file (MP4 or MOV), 5-90 seconds",
 				"The part to use (start and end seconds) and, for a wide video, whether to make it vertical",
 				"The user's answers for visibility (public, unlisted, private), made for kids, and altered or synthetic content",
 				"Which drafts to approve, edit or skip"
@@ -13522,7 +13522,7 @@
 			"name": "TikTok queue",
 			"category": "core",
 			"category_name": "CMO.so core (MCP)",
-			"summary": "Run the TikTok queue in CMO.so (beta): connect the account, add a short video (5-30 seconds) from the app or a file link, let the user choose TikTok's settings for it (who can view it, comments, Duet, Stitch, content disclosure, AI label) exactly as TikTok's rules ask, get their approval, and follow it through TikTok's processing.",
+			"summary": "Run the TikTok queue in CMO.so (beta): connect the account, add a short video (5-90 seconds) from the app or a file link, let the user choose TikTok's settings for it (who can view it, comments, Duet, Stitch, content disclosure, AI label) exactly as TikTok's rules ask, get their approval, and follow it through TikTok's processing.",
 			"channels": [
 				"tiktok"
 			],
@@ -13585,7 +13585,7 @@
 			],
 			"inputs": [
 				"The website (`workspace`) the TikTok account belongs to",
-				"The video: uploaded in the CMO.so app, or a direct link to a video file (MP4 or MOV), 5-30 seconds",
+				"The video: uploaded in the CMO.so app, or a direct link to a video file (MP4 or MOV), 5-90 seconds",
 				"The user's own choices for TikTok's settings: who can view it, comments / Duet / Stitch, whether it promotes their brand or a third party, whether it's AI-generated",
 				"Which drafts to approve, edit or skip"
 			],

@@ -1,18 +1,18 @@
 ---
 name: cmo-tiktok
-description: "Run the TikTok queue in CMO.so (beta): connect the account, add a short video (5-30 seconds) from the app or a file link, let the user choose TikTok's settings for it (who can view it, comments, Duet, Stitch, content disclosure, AI label) exactly as TikTok's rules ask, get their approval, and follow it through TikTok's processing. Use when the user says things like \"connect my TikTok\"; \"post this video on TikTok\"; \"put this clip on our TikTok too\"; \"is my TikTok live yet?\"; \"why did my TikTok post fail?\"; \"who can see my TikTok video?\". Needs the CMO.so MCP server."
+description: "Run the TikTok queue in CMO.so (beta): connect the account, add a short video (5-90 seconds) from the app or a file link, let the user choose TikTok's settings for it (who can view it, comments, Duet, Stitch, content disclosure, AI label) exactly as TikTok's rules ask, get their approval, and follow it through TikTok's processing. Use when the user says things like \"connect my TikTok\"; \"post this video on TikTok\"; \"put this clip on our TikTok too\"; \"is my TikTok live yet?\"; \"why did my TikTok post fail?\"; \"who can see my TikTok video?\". Needs the CMO.so MCP server."
 license: MIT
 metadata:
   category: "core"
   tier: "core"
   funnel_stage: "awareness"
   channels: "tiktok"
-  version: "0.35.1"
+  version: "0.35.2"
   docs: "https://cmo.so/skills/cmo-tiktok"
 ---
 # TikTok queue
 
-TikTok is CMO.so's second video channel, in **beta**. The user gives Maggie a short video (5-30 seconds), Maggie writes the caption, and the **user** chooses the settings TikTok asks for on every post; they approve it and, at the next TikTok slot, CMO.so posts it to their account (TikTok's Direct Post). TikTok's Content Sharing Guidelines decide how this works: nothing is preset for the user, every post is approved by them, and nothing is sent to TikTok before that. This skill connects the account and runs its queue.
+TikTok is CMO.so's second video channel, in **beta**. The user gives Maggie a short video (5-90 seconds), Maggie writes the caption, and the **user** chooses the settings TikTok asks for on every post; they approve it and, at the next TikTok slot, CMO.so posts it to their account (TikTok's Direct Post). TikTok's Content Sharing Guidelines decide how this works: nothing is preset for the user, every post is approved by them, and nothing is sent to TikTok before that. This skill connects the account and runs its queue.
 
 ## When to use
 - Anything about TikTok with CMO.so: connecting, adding a video, its settings, approving, "is it live", why a post failed, pausing.
@@ -96,7 +96,7 @@ User: "Put this on TikTok too: https://example.com/media/receipts.mp4"
 
 ## Quality bar
 - [ ] `social_list` read first; beta access, connection and pause checked.
-- [ ] The video is a file the user owns, 5-30 seconds and within the account's limit; never a platform page.
+- [ ] The video is a file the user owns, 5-90 seconds and within the account's limit; never a platform page.
 - [ ] `tiktok_creator` read; the account named; only its privacy options offered.
 - [ ] Every TikTok setting was the user's choice; nothing preset or guessed.
 - [ ] Disclosure and branded-content rules followed; the consent line said before approval.
