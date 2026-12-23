@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "awareness"
   channels: "cmo.so,blog"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-blog-planner"
 ---
 # Blog planner

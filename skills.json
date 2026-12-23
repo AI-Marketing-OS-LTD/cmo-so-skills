@@ -2,7 +2,7 @@
 	"$schema": "./catalog.schema.json",
 	"name": "CMO.so marketing skills",
 	"description": "Marketing skills for AI agents, rebranded and rebuilt for CMO.so. Core skills run on the CMO.so MCP server (https://mcp.cmo.so/mcp); connected skills use it when available; standalone skills are methods that work anywhere.",
-	"version": "0.35.2",
+	"version": "0.36.0",
 	"updated": "2026-10-15",
 	"publisher": {
 		"name": "AI Marketing OS Ltd",
@@ -13891,7 +13891,7 @@
 			"funnel_stage": "all",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.2.6",
+			"version": "0.2.7",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"wp_site_status",
@@ -13937,6 +13937,9 @@
 				"wp_live_edit_elements",
 				"wp_live_edit_set",
 				"wp_live_edit_undo",
+				"wp_cache_status",
+				"wp_cache_flush",
+				"wp_cache_auto_set",
 				"brand_get"
 			],
 			"pairs_with": [
@@ -13994,7 +13997,7 @@
 			"funnel_stage": "all",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.5.1",
+			"version": "0.5.2",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"wp_site_status",
@@ -14008,7 +14011,9 @@
 				"wp_child_theme_restore",
 				"wp_site_guides_get",
 				"wp_site_guides_set",
-				"wp_site_memory_add"
+				"wp_site_memory_add",
+				"wp_cache_status",
+				"wp_cache_flush"
 			],
 			"pairs_with": [
 				"cmo-wp-builder",
@@ -14438,7 +14443,7 @@
 			"funnel_stage": "all",
 			"tier": "core",
 			"status": "shipped",
-			"version": "0.1.0",
+			"version": "0.1.1",
 			"brand": "CMO.so",
 			"mcp_tools": [
 				"wp_site_status",
@@ -14448,7 +14453,9 @@
 				"wp_site_map",
 				"wp_style_get",
 				"wp_part_get",
-				"wp_page_undo"
+				"wp_page_undo",
+				"wp_cache_status",
+				"wp_cache_flush"
 			],
 			"pairs_with": [
 				"cmo-wp-builder",

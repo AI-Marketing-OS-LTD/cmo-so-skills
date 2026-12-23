@@ -7,7 +7,7 @@ metadata:
   tier: "standalone"
   funnel_stage: "awareness"
   channels: "press"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-public-relations"
 ---
 # PR & earned media

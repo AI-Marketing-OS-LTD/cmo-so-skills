@@ -7,7 +7,7 @@ metadata:
   tier: "connected"
   funnel_stage: "retention"
   channels: "linkedin,x,instagram"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-social-analytics"
 ---
 # Social analytics

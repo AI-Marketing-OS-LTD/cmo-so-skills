@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "consideration"
   channels: "wordpress"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-wp-clone"
 ---
 # WordPress design from a reference site

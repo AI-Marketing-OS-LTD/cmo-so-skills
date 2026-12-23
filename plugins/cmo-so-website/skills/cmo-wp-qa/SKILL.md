@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "all"
   channels: "wordpress"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-wp-qa"
 ---
 # WordPress site QA
@@ -27,6 +27,9 @@ can trust that nothing else broke. It is the gate for page work, batch changes a
 - For migrations, the baseline file from `cmo wp migrate plan`.
 
 ## Workflow
+0. **Fresh copy**: `wp_cache_status` — when `home_page.cached_copy` is true or the change doesn't show, visitors
+   get a saved copy (host CDN or cache plugin). Maggie empties the caches after her own changes; after changes made
+   elsewhere run `wp_cache_flush` (with the owner's go) before checking, or the checks read the old page.
 1. **Opens and is indexable** (every page in scope): each page tool returns a `check` (status, one H1, title);
    for a full run use `wp_seo_audit` — any `http_error`, `unreachable`, `h1_missing`, `h1_many` fails.
 2. **Valid blocks**: open each changed page in the WordPress editor (or ask the owner to); any "This block

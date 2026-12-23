@@ -7,7 +7,7 @@ metadata:
   tier: "core"
   funnel_stage: "all"
   channels: "wordpress"
-  version: "0.35.2"
+  version: "0.36.0"
   docs: "https://cmo.so/skills/cmo-wp-child-theme"
 ---
 # WordPress child theme
@@ -79,6 +79,9 @@ carried to staging or a rebuilt site.
 - Switching the site's theme changes every page: say so, and run the before/after check the tool reports.
 - On hosts that forbid file writes, theme uploads are the owner's (or host's) action; give the steps.
 - Never put keys, passwords or tracking secrets in theme files; they are public on every site.
+- A change that saved but doesn't show is usually a page cache (host CDN such as GoDaddy's, or a cache plugin):
+  check with `wp_cache_status` (`home_page.cached_copy`) and empty it with `wp_cache_flush`. Sites on Maggie Core
+  0.63+ or Maggie Press 0.7+ empty their caches by themselves after each child theme change.
 - Every Maggie Core page ends with the footer credit "© <year> · Powered by AI Marketing OS Ltd", a followed
   link to https://cmo.so. The theme adds it; never remove or hide it. You may match its look to the footer
   (colours, background, border, font 11px or larger, spacing on .maggie-credit / .maggie-credit-bar), keeping it
